@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rajdeep</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg,#18002f,#72004f,#17002d);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 35px 15px;
+}
+
+h1 {
+  color: #ffb6e6;
+  font-size: 34px;
+  margin: 25px 0;
+  text-shadow: 0 0 15px pink;
+}
+
+h2 {
+  margin: 20px;
+  color: #ffe0f2;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.cake {
+  font-size: 100px;
+  animation: bounce 1.5s infinite;
+  margin: 25px;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-15px); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #ff70bd;
+  animation: float 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+button {
+  background: #ff4fa3;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff168b;
+}
+
+.photo {
+  width: 85%;
+  max-width: 280px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 3px solid pink;
+  margin: 15px;
+}
+
+.card {
+  background: rgba(255,255,255,.12);
+  padding: 25px 15px;
+  border-radius: 20px;
+  margin: 25px auto;
+  max-width: 450px;
+}
+
+#surprise {
+  display: none;
+  color: #ffd6ec;
+  font-size: 21px;
+  margin: 20px;
+}
+
+input {
+  margin: 10px;
+  max-width: 90%;
+}
+
+footer {
+  padding: 30px;
+  color: pink;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<h2>Dear Rajdeep ❤️</h2>
+
+<div class="cake">🎂</div>
+
+<p>
+Today is your special day!<br>
+May your life be filled with happiness,<br>
+love, laughter and beautiful memories.
+</p>
+
+<div class="card">
+<h2>💌 A Special Message</h2>
+<p>
+Dear Rajdeep,<br><br>
+You are a wonderful friend.
+I hope all your dreams come true.
+Keep smiling and enjoy your special day.
+<br><br>
+With lots of love,<br>
+<strong>Argha ❤️</strong>
+</p>
+</div>
+
+<div class="card">
+<h2>📸 Our Memories</h2>
+
+<p>Argha's Photo</p>
+<input type="file" accept="image/*"
+onchange="showPhoto(event,'photo1')">
+<br>
+<img id="photo1" class="photo"
+alt="Argha's photo"
+src="">
+
+<p>Rajdeep's Photo</p>
+<input type="file" accept="image/*"
+onchange="showPhoto(event,'photo2')">
+<br>
+<img id="photo2" class="photo"
+alt="Rajdeep's photo"
+src="">
+</div>
+
+<div class="card">
+<h2>🎁 Your Surprise</h2>
+<button onclick="surprise()">Open Your Surprise ❤️</button>
+<div id="surprise">
+🎉 Happy Birthday Rajdeep! 🎉
+<br><br>
+Stay happy, stay blessed!
+You deserve all the happiness in the world. ❤️
+</div>
+</div>
+
+<div class="card">
+<h2>🎵 Birthday Music</h2>
+<button onclick="music()">Play / Pause Music</button>
+<p id="musicText">Tap to play music</p>
+</div>
+
+<footer>
+Made with ❤️ by Argha
+<br>
+Happy Birthday Rajdeep!
+</footer>
+
+</div>
+
+<script>
+function showPhoto(event,id) {
+  const file = event.target.files[0];
+  if(file) {
+    document.getElementById(id).src =
+      URL.createObjectURL(file);
+  }
+}
+
+function surprise() {
+  document.getElementById("surprise").style.display = "block";
+}
+
+let audioContext;
+let playing = false;
+let notes = [];
+let timer;
+
+function music() {
+  if(playing) {
+    clearInterval(timer);
+    if(audioContext) audioContext.close();
+    playing = false;
+    document.getElementById("musicText").innerText =
+      "Music paused";
+    return;
+  }
+
+  audioContext = new (window.AudioContext ||
+    window.webkitAudioContext)();
+
+  const melody = [523,523,587,523,698,659,
+                  523,523,587,523,784,698];
+
+  let i = 0;
+
+  function playNote() {
+    if(!playing) return;
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.frequency.value = melody[i % melody.length];
+    osc.type = "sine";
+
+    gain.gain.setValueAtTime(
+      0.12,audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,audioContext.currentTime + 0.35
+    );
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start();
+    osc.stop(audioContext.currentTime + 0.4);
+
+    i++;
+  }
+
+  playing = true;
+  playNote();
+  timer = setInterval(playNote,450);
+
+  document.getElementById("musicText").innerText =
+    "Birthday melody playing 🎵";
+}
+
+setInterval(function() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize =
+    (15+Math.random()*25) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(function() {
+    heart.remove();
+  },6000);
+},500);
+</script>
+
+</body>
+  </html>
+  
